@@ -38,7 +38,7 @@ When the database container starts, it will automatically create this database s
 To connect to the `dataregistry` we need a config file, put this in a file called `datareg_config_local` in the `database` folder.
 
 ```ini
-sqlalchemy.url = postgresql://reg_writer:reg_writer_password@<database_ip>:5432/desc_data_registry
+sqlalchemy.url : postgresql://reg_writer:reg_writer_password@<database_ip>:5432/desc_data_registry
 ```
 
 Note you'll have to replace `<database_ip>` with the ip address of the database docker image, which you can inspect after the images are running. 
