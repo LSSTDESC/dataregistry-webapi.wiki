@@ -94,24 +94,33 @@ This command:
 
 ## 5. Database Schema Setup
 
-The database now exists, but we still need to create the schema:
+The database now exists, but we still need to create the schema. This is done from the host. You'll need a working installation of the `dataregistry` repo and a new config file.
 
-1. Set the environment variable for the config:
-   ```bash
-   export DATAREG_CONFIG=$PWD/database/datareg_config_local
+1. Go to the root of your `dataregistry` installation.
+
+2. Create a configuration file, say called datareg_config_host.  It can go anywhere, but assume it's
+   in the root directory of dataregistry
+   ```ini
+   sqlalchemy.url : postgresql://reg_writer:reg_writer_password@127.0.0.1:5432/desc_data_registry
    ```
 
-2. Run the schema creation script:
+3. Set the environment variable for the config:
    ```bash
-   cd scripts
-   python3 create_registry_schema.py --create_both
+   export DATAREG_CONFIG=$PWD/datareg_config_host
    ```
+
+4. Run the schema creation script:
+   ```bash
+cd scripts
+python3 create_registry_schema.py --create_both
+```
 
 ## 6. Adding Test Data
 
+Assume you have just run the schema creation script and are in the `scripts` folder
 Add test entries by running the unit tests:
 ```bash
-cd tests/end_to_end/
+cd ../tests/end_to_end_tests/
 pytest *.py
 ```
 
