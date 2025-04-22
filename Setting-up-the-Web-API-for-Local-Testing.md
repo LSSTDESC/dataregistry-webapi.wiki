@@ -111,9 +111,9 @@ The database now exists, but we still need to create the schema. This is done fr
 
 4. Run the schema creation script:
    ```bash
-cd scripts
-python3 create_registry_schema.py --create_both
-```
+      cd scripts
+      python3 create_registry_schema.py --create_both
+   ```
 
 ## 6. Adding Test Data
 
