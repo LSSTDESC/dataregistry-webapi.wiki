@@ -103,7 +103,6 @@ The database now exists, but we still need to create the schema. This is done fr
    ```ini
    sqlalchemy.url : postgresql://reg_writer:reg_writer_password@127.0.0.1:5432/desc_data_registry
    ```
-   Probably also need to create the reg_writer account in the db with this password
 
 3. Set the environment variable for the config:
    ```bash
