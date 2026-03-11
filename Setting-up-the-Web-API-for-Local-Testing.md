@@ -109,15 +109,20 @@ The database now exists, but we still need to create the schema. This is done fr
    export DATAREG_CONFIG=$PWD/datareg_config_host
    ```
 
-4. Run the schema creation script:
+4. Create the schemas and their table:
+   One way to do this is to run the schema creation script:
    ```bash
       cd scripts
       python3 create_registry_schema.py --create_both
    ```
 
+   Another option is to back up schemas lsst_desc_production and lsst_desc_working from
+   NERSC and restore to your database.
+
 ## 6. Adding Test Data
 
-Assume you have just run the schema creation script and are in the `scripts` folder
+If you have created schemas and tables from a back-up you may skip this step. Otherwise
+assume you have just run the schema creation script and are in the `scripts` folder
 Add test entries by running the unit tests:
 ```bash
 cd ../tests/end_to_end_tests/
