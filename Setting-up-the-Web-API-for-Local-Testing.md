@@ -117,7 +117,18 @@ The database now exists, but we still need to create the schema. This is done fr
    ```
 
    Another option is to back up schemas lsst_desc_production and lsst_desc_working from
-   NERSC, copy to your local machine and restore to your database.
+   NERSC, copy to your local machine and restore to your database. In this case you should
+   install postgres if it's not already on your local machine:
+
+   ```bash
+      conda install -c conda-forge postgresql
+   ```
+
+   Use the reg_writer account to run psql and do
+
+   ```bash
+      desc_data_registry=# \i the-backup-file.sql
+   ```
 
 ## 6. Adding Test Data
 
