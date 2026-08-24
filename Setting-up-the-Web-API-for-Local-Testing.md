@@ -43,6 +43,12 @@ sqlalchemy.url : postgresql://reg_writer:reg_writer_password@<database_ip>:5432/
 
 Note you'll have to replace `<database_ip>` with the ip address of the database docker image, which you can inspect after the images are running. 
 
+For example, issue command `docker network ls` to see what's running.  You should see something named `dataregistry-webapi_default`.  Then do
+
+`docker network inspect dataregistry-webapi_default`
+
+Look for an IP address in the output.  In my case it was `172.18.0.2`
+
 To recap, the `database` folder should now have a `Dockerfile`, `init.sql` `datareg_config_local` and file.
 
 ## 3. Docker Compose Configuration
